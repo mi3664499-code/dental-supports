@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DentalCare Premium | Advanced Aesthetic Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #030712;        /* Deep Premium Dark */
+            --glass-card: rgba(255, 255, 255, 0.03); 
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --neon-teal: #00F5D4;      /* Cyber Medical Teal */
+            --neon-blue: #00B4D8;      /* Smooth Electric Blue */
+            --text-light: #F8FAFC;     /* Ultra White Text */
+            --text-muted: #94A3B8;     /* Clean Silver Gray */
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden; /* Prevent horizontal screen shaking */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 245, 212, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 180, 216, 0.05) 0%, transparent 40%);
+        }
+
+        .container {
+            width: 90%; /* Slightly adjusted for extra safe breathing room on tight screens */
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* --- Translucent Glass Header --- */
+        header {
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 40%, var(--neon-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li { margin-left: 2.5rem; }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--neon-teal);
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.4);
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, rgba(0,245,212,0.1) 0%, rgba(0,180,216,0.1) 100%);
+            border: 1px solid var(--neon-teal);
+            color: var(--neon-teal) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.4s ease !important;
+        }
+
+        .btn-nav:hover {
+            background: var(--neon-teal);
+            color: var(--bg-dark) !important;
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section - High Tech Corporate Feel --- */
+        .hero {
+            padding: 14rem 0 8rem 0;
+            min-height: 95vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, var(--neon-teal) 0%, var(--neon-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .btn-wow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--neon-teal) 0%, var(--neon-blue) 100%);
+            color: var(--bg-dark);
+            padding: 1.2rem 2.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0, 245, 212, 0.25);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-wow:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 180, 216, 0.4);
+        }
+
+        .hero-img-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .hero-img-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 32px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            transform: perspective(1000px) rotateY(-10deg) rotateX(5deg);
+            transition: all 0.6s ease;
+        }
+
+        .hero-img-container:hover img {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+
+        /* --- Infinite Brand Ticker --- */
+        .ticker {
+            background: rgba(255,255,255,0.01);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 2rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-track {
+            display: inline-block;
+            animation: scroll 20s linear infinite;
+        }
+
+        .ticker-track span {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-right: 5rem;
+            letter-spacing: 1px;
+        }
+
+        .ticker-track span i { color: var(--neon-teal); margin-right: 10px; }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- Premium Grid Services --- */
+        .services { padding: 8rem 0; }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            padding: 3rem 2.2rem;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, transparent 60%, rgba(0, 245, 212, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-teal);
+            box-shadow: 0 20px 40px rgba(0, 245, 212, 0.05);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card-icon {
+            width: 65px; height: 65px;
+            background: rgba(0, 245, 212, 0.05);
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: var(--neon-teal);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 245, 212, 0.1);
+        }
+
+        .card:hover .card-icon {
+            background: var(--neon-teal);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px var(--neon-teal);
+        }
+
+        .card h3 { font-size: 1.5rem; margin-bottom: 1rem; font-weight: 700; }
+        .card p { color: var(--text-muted); font-size: 1rem; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* --- Shift Tracker Section --- */
+        .shifts { padding: 8rem 0; background: rgba(255,255,255,0.005); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+
+        .glass-box {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 4rem;
+            max-width: 950px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+            overflow-x: hidden; /* Safe wrapper locking */
+        }
+
+        .grid-selectors {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .field-group { display: flex; flex-direction: column; }
+        .field-group label { font-weight: 600; margin-bottom: 0.8rem; color: var(--text-light); font-size: 0.95rem; }
+
+        select, input {
+            padding: 1.1rem 1.5rem;
+            background: rgba(3, 7, 18, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            color: var(--text-light);
+            outline: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%; /* Force element boundaries */
+        }
+
+        select:focus, input:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 180, 216, 0.2);
+        }
+
+        /* Mobile Swiper Wrap for Table to avoid layout stretch */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .custom-table { width: 100%; border-collapse: separate; border-spacing: 0 12px; min-width: 500px; }
+        .custom-table th { color: var(--neon-teal); padding: 1.2rem; text-align: left; font-size: 1rem; font-weight: 700; border-bottom: 2px solid var(--glass-border); }
+        .custom-table td { background: rgba(255,255,255,0.01); padding: 1.3rem; font-weight: 500; border: 1px solid var(--glass-border); border-style: solid none; }
+        .custom-table tr td:first-child { border-left: 1px solid var(--glass-border); border-top-left-radius: 14px; border-bottom-left-radius: 14px; }
+        .custom-table tr td:last-child { border-right: 1px solid var(--glass-border); border-top-right-radius: 14px; border-bottom-right-radius: 14px; }
+
+        .badge { padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; display: inline-block; }
+        .badge-online { background: rgba(16, 185, 129, 0.1); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.2); }
+        .badge-offline { background: rgba(239, 68, 68, 0.1); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+
+        /* --- Secure Anti-Error Booking Engine --- */
+        .booking { padding: 8rem 0; }
+        
+        .form-glass {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            padding: 4.5rem;
+            border-radius: 32px;
+            backdrop-filter: blur(15px);
+        }
+
+        .inner-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .full-span { grid-column: span 2; }
+
+        .form-glass label { font-weight: 600; margin-bottom: 0.6rem; font-size: 0.95rem; color: var(--text-light); }
+
+        .btn-submit-neon {
+            width: 100%;
+            background: linear-gradient(135deg, var(--neon-teal) 0%, var(--neon-blue) 100%);
+            color: var(--bg-dark);
+            border: none;
+            padding: 1.3rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(0, 245, 212, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit-neon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.4);
+        }
+
+        /* --- AJAX Popup Status Bar --- */
+        .ajax-status {
+            display: none;
+            margin-top: 2rem;
+            padding: 1.3rem;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .status-ok { background: rgba(16, 185, 129, 0.1); color: #10B981; border: 1px solid #10B981; }
+        .status-fail { background: rgba(239, 68, 68, 0.1); color: #EF4444; border: 1px solid #EF4444; }
+
+        footer {
+            background: #020617;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ========================================================= */
+        /* COMPREHENSIVE MULTI-STAGE RESPONSIVE LOGIC REPAIRS     */
+        /* ========================================================= */
+        @media (max-width: 850px) {
+            .hero { padding: 10rem 0 5rem 0; }
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 3.5rem; }
+            .hero-text h1 { font-size: 2.8rem; letter-spacing: -1px; }
+            .hero-text p { font-size: 1.1rem; margin: 0 auto 2.5rem auto; }
+            .btn-wow { padding: 1.1rem 2.2rem; font-size: 1rem; }
+            
+            nav ul { display: none; } /* Kept as requested to not alter navigation engine components */
+            
+            .services { padding: 5rem 0; }
+            .shifts { padding: 5rem 0; }
+            .booking { padding: 5rem 0; }
+            .section-header { margin-bottom: 3.5rem; }
+            .section-header h2 { font-size: 2.2rem; }
+            .section-header p { font-size: 1.05rem; }
+            
+            .glass-box { padding: 2rem 1.5rem; border-radius: 24px; }
+            .grid-selectors { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2.5rem; }
+            
+            .inner-form-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .full-span { grid-column: span 1; }
+            .form-glass { padding: 2.5rem 1.5rem; border-radius: 24px; }
+            
+            .hero-img-container img { transform: none !important; }
+            .hero-img-container:hover img { transform: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo"><i class="fa-solid fa-tooth"></i>Dental<span>Care</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#services">Specialties</a></li>
+                    <li><a href="#schedule">Rotations</a></li>
+                    <li><a href="#booking" class="btn-nav">Secure Slot</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Elite Dental System For <span>Flawless Smiles</span></h1>
+                <p>Welcome to next-level digital endodontics and structural redesigning framework. Experience clinical precision without boundaries.</p>
+                <a href="#booking" class="btn-wow">Initialize Evaluation <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-img-container">
+                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600" alt="High-Tech Laser Treatment Set">
+            </div>
+        </div>
+    </section>
+
+    <div class="ticker">
+        <div class="ticker-track">
+            <span><i class="fa-solid fa-bolt"></i>Next-Gen Diagnostics</span>
+            <span><i class="fa-solid fa-gem"></i>Aesthetic Excellence</span>
+            <span><i class="fa-solid fa-microscope"></i>Digital Endodontics</span>
+            <span><i class="fa-solid fa-shield-heart"></i>Zero-Pain Protocols</span>
+            <span><i class="fa-solid fa-bolt"></i>Next-Gen Diagnostics</span>
+            <span><i class="fa-solid fa-gem"></i>Aesthetic Excellence</span>
+        </div>
+    </div>
+
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Clinical Core Competencies</h2>
+                <p>Architectural treatments mapped exactly for high-tier aesthetic output.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-user"></i></div>
+                    <h3>Digital Contouring</h3>
+                    <p>Computer-guided alignment structural setups ensuring complete bite micro-accuracy perfectly.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Laser Bleaching</h3>
+                    <p>Advanced photo-activated whitening arrays providing uniform shining white results instantly.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                    <h3>Micro Endodontics</h3>
+                    <p>High-magnification root channel recovery processing handled safely with zero localized pressure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="shifts">
+        <div class="container">
+            <div class="section-header">
+                <h2>Live Rotation Status</h2>
+                <p>Verify doctor availability chains inside current shift matrices dynamically.</p>
+            </div>
+
+            <div class="glass-box">
+                <div class="grid-selectors">
+                    <div class="field-group">
+                        <label>Practitioner Profile</label>
+                        <select id="doctorSelect" onchange="updateEngineTable()">
+                            <option value="dr_ali">Dr. Ali Ahmed (Orthodontics Executive)</option>
+                            <option value="dr_sana">Dr. Sana Khan (Aesthetic Consultant)</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>Target Segment Day</label>
+                        <select id="daySelect" onchange="updateEngineTable()">
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Calculated Hour String</th>
+                                <th>Allocation Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="engineBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking">
+        <div class="container">
+            <div class="section-header">
+                <h2>Lock Evaluation Row</h2>
+                <p>Queue engine routes directly to admin telemetry layer tracking at mi3664499@gmail.com.</p>
+            </div>
+
+            <div class="form-glass">
+                <form id="secureEngineForm">
+                    <input type="hidden" name="access_key" value="15c41ecb-7cf6-4980-93bf-19572a8fddd6">
+                    <input type="hidden" name="subject" value="System Core: New Aesthetic Registration Confirmed">
+
+                    <div class="inner-form-grid">
+                        <div class="field-group">
+                            <label>Legal Full Name</label>
+                            <input type="text" name="Patient Name" placeholder="First Last" required>
+                        </div>
+                        <div class="field-group">
+                            <label>Secure Phone Route</label>
+                            <input type="tel" name="Phone String" placeholder="e.g. +923001234567" required>
+                        </div>
+                        <div class="field-group full-span">
+                            <label>Contact Email Link</label>
+                            <input type="email" name="Email Identity" placeholder="client@node.com" required>
+                        </div>
+                        <div class="field-group">
+                            <label>Clinical Track Vertical</label>
+                            <select name="Selected Service" required>
+                                <option value="Contouring">Digital Contouring</option>
+                                <option value="Bleaching">Laser Bleaching</option>
+                                <option value="Endodontics">Micro Endodontics</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label>Assigned Director</label>
+                            <select name="Assigned Doctor" required>
+                                <option value="Dr. Ali">Dr. Ali Ahmed</option>
+                                <option value="Dr. Sana">Dr. Sana Khan</option>
+                            </select>
+                        </div>
+                        <div class="field-group full-span">
+                            <label>Target Execution Hour Slot</label>
+                            <input type="text" name="Target Window Parameters" placeholder="e.g. Monday 10:00 AM" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="engineSubmitBtn" class="btn-submit-neon">Execute Registration Queue</button>
+                    
+                    <div id="ajaxOutput" class="ajax-status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 DentalCare Elite Systems. Fully Autonomous Frontend Stack Architecture.</p>
+    </footer>
+
+    <script>
+        // Matrix Shift Database Architecture
+        const coreDatabase = {
+            dr_ali: {
+                Monday: [ {t: "09:00 AM - 10:30 AM", s: "Available"}, {t: "11:00 AM - 12:30 PM", s: "Busy"} ],
+                Tuesday: [ {t: "01:00 PM - 02:30 PM", s: "Available"} ],
+                Wednesday: [ {t: "10:00 AM - 11:30 AM", s: "Available"} ]
+            },
+            dr_sana: {
+                Monday: [ {t: "03:00 PM - 04:30 PM", s: "Busy"} ],
+                Tuesday: [ {t: "09:00 AM - 10:30 AM", s: "Available"} ],
+                Wednesday: [ {t: "01:00 PM - 02:30 PM", s: "Available"} ]
+            }
+        };
+
+        function updateEngineTable() {
+            const doc = document.getElementById('doctorSelect').value;
+            const day = document.getElementById('daySelect').value;
+            const body = document.getElementById('engineBody');
+            
+            body.innerHTML = "";
+            const targets = coreDatabase[doc][day] || [];
+
+            targets.forEach(item => {
+                const tr = document.createElement('tr');
+                const badgeStyle = item.s === "Available" ? "badge-online" : "badge-offline";
+                tr.innerHTML = `<td>${item.t}</td><td><span class="badge ${badgeStyle}">${item.s}</span></td>`;
+                body.appendChild(tr);
+            });
+        }
+
+        window.onload = function() { updateEngineTable(); };
+
+        // --- ANTI-ERROR BACK-TO-BACK RE-SUBMISSION ENGINE ---
+        const mainForm = document.getElementById('secureEngineForm');
+        const feedback = document.getElementById('ajaxOutput');
+        const submitButton = document.getElementById('engineSubmitBtn');
+
+        mainForm.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            submitButton.innerText = "Syncing Core Protocols...";
+            submitButton.disabled = true;
+
+            const dataPayload = new FormData(mainForm);
+            const dataObj = Object.fromEntries(dataPayload);
+            const payloadJson = JSON.stringify(dataObj);
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: payloadJson
+            })
+            .then(async (res) => {
+                if (res.status == 200) {
+                    feedback.style.display = "block";
+                    feedback.className = "ajax-status status-ok";
+                    feedback.innerHTML = `<i class="fa-solid fa-circle-check"></i> System Cleared. Appointment Row Registered Successfully!`;
+                    mainForm.reset(); // Instant flush so next patient can register cleanly
+                } else {
+                    feedback.style.display = "block";
+                    feedback.className = "ajax-status status-fail";
+                    feedback.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Exception Flagged: Data submission rejection.`;
+                }
+            })
+            .catch(() => {
+                feedback.style.display = "block";
+                feedback.className = "ajax-status status-fail";
+                feedback.innerHTML = `<i class="fa-solid fa-wifi"></i> Signal interrupt occurred. Check local network logs.`;
+            })
+            .then(() => {
+                submitButton.innerText = "Execute Registration Queue";
+                submitButton.disabled = false;
+                setTimeout(() => { feedback.style.display = "none"; }, 6000);
+            });
+        });
+    </script>
+</body>
+</html>
